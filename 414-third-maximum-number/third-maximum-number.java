@@ -1,18 +1,20 @@
+import java.util.*;
+
 class Solution {
     public int thirdMax(int[] nums) {
-        Arrays.sort(nums);
-        int count = 1;
-        int distinct = nums[nums.length-1];
-        for(int i = nums.length-2; i >=0; i--){
-            if(nums[i]!=distinct){
-                count++;
-                distinct = nums[i];
-            }
-            if(count == 3){
-                return distinct;
-            }
+        TreeSet<Integer> set = new TreeSet<>();
+
+        for (int num : nums) {
+            set.add(num);
         }
-        return nums[nums.length-1];
-        
+
+        if (set.size() < 3) {
+            return set.last();
+        }
+
+        set.pollLast();
+        set.pollLast();
+
+        return set.last();
     }
 }
